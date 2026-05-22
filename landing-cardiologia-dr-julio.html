@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Julio Sauza | Consulta Cardiológica Especializada</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              mont: ["Montserrat", "sans-serif"],
+            },
+            colors: {
+              navy: "#071347",
+              blueBrand: "#1F55FF",
+              softBlue: "#EAF2FF",
+              roseBrand: "#D8486F",
+            },
+            borderRadius: {
+              card: "12px",
+              btn: "6px",
+              pill: "999px",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Línea decorativa bajo sección headings — igual al sitio original */
+      .section-label {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #1f55ff;
+        margin-bottom: 1rem;
+      }
+
+      /* Separador horizontal delgado estilo original */
+      .divider {
+        border: none;
+        border-top: 1px solid #dce8ff;
+        margin: 0;
+      }
+
+      /* Card servicio hover suave */
+      .service-card:hover {
+        box-shadow: 0 8px 32px rgba(7, 19, 71, 0.1);
+        border-color: #1f55ff44;
+      }
+
+      /* Precio destacado */
+      .price-tag {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #d8486f;
+        line-height: 1;
+      }
+    </style>
+  </head>
+
+  <body class="font-mont bg-white text-navy">
+    <!-- WHATSAPP FLOAT -->
+    <a
+      href="https://wa.me/525510691032"
+      target="_blank"
+      aria-label="Contactar por WhatsApp"
+      class="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-green-500 text-white shadow-lg hover:bg-green-600 transition-colors"
+    >
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+        />
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12c0 2.125.558 4.122 1.528 5.852L.057 23.743a.5.5 0 0 0 .623.608l5.988-1.47A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.645-.523-5.148-1.427l-.366-.22-3.79.93.96-3.695-.24-.378A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+        />
+      </svg>
+    </a>
+
+    <!-- NAVBAR -->
+    <header
+      class="fixed top-0 left-0 z-40 w-full bg-white border-b border-blue-100"
+    >
+      <div
+        class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+      >
+        <a href="#" class="flex items-center gap-3">
+          <!-- Ícono corazón simple tipo original -->
+          <div
+            class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-navy"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#D8486F">
+              <path
+                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-base font-bold text-navy leading-tight">
+              Dr. Julio Sauza
+            </p>
+            <p class="text-xs font-semibold text-roseBrand">
+              Cardiólogo Clínico
+            </p>
+          </div>
+        </a>
+
+        <nav
+          class="hidden items-center gap-8 text-sm font-semibold text-navy md:flex"
+        >
+          <a href="#sintomas" class="hover:text-blueBrand transition-colors"
+            >Síntomas</a
+          >
+          <a href="#servicios" class="hover:text-blueBrand transition-colors"
+            >Servicios</a
+          >
+          <a href="#precios" class="hover:text-blueBrand transition-colors"
+            >Costos</a
+          >
+          <a href="#contacto" class="hover:text-blueBrand transition-colors"
+            >Contacto</a
+          >
+        </nav>
+
+        <a
+          href="https://wa.me/525510691032"
+          target="_blank"
+          class="hidden md:inline-flex items-center gap-2 bg-navy text-white text-sm font-bold px-5 py-2.5 hover:bg-blueBrand transition-colors"
+          style="border-radius: 6px"
+        >
+          Agendar cita
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="pt-24 bg-softBlue">
+      <div
+        class="mx-auto max-w-7xl px-6 py-16 grid lg:grid-cols-2 gap-12 items-center"
+      >
+        <!-- Texto -->
+        <div>
+          <span class="section-label">Consulta Cardiológica Especializada</span>
+
+          <h1
+            class="text-4xl md:text-5xl font-extrabold leading-tight text-navy mb-6"
+          >
+            Corazones fuertes,<br />vida plena
+          </h1>
+
+          <p class="text-base leading-7 text-slate-600 mb-8 max-w-lg">
+            Tu salud cardiovascular en primer lugar. Evaluación integral para
+            detectar a tiempo presión alta, arritmias, dolor en el pecho o
+            alteraciones del corazón.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3 mb-10">
+            <a
+              href="https://wa.me/525510691032"
+              target="_blank"
+              class="inline-flex justify-center items-center gap-2 bg-blueBrand text-white text-sm font-bold px-7 py-3 hover:bg-navy transition-colors"
+              style="border-radius: 6px"
+            >
+              Agendar por WhatsApp
+            </a>
+            <a
+              href="#servicios"
+              class="inline-flex justify-center items-center gap-2 border border-navy text-navy text-sm font-bold px-7 py-3 hover:bg-white transition-colors"
+              style="border-radius: 6px"
+            >
+              Ver estudios disponibles
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="flex gap-8 border-t border-blue-200 pt-8">
+            <div>
+              <p class="text-2xl font-extrabold text-blueBrand">+10</p>
+              <p class="text-xs text-slate-500 font-semibold mt-1">
+                años de experiencia
+              </p>
+            </div>
+            <div class="border-l border-blue-200 pl-8">
+              <p class="text-2xl font-extrabold text-blueBrand">3</p>
+              <p class="text-xs text-slate-500 font-semibold mt-1">
+                sedes de atención
+              </p>
+            </div>
+            <div class="border-l border-blue-200 pl-8">
+              <p class="text-2xl font-extrabold text-blueBrand">24h</p>
+              <p class="text-xs text-slate-500 font-semibold mt-1">
+                estudios de monitoreo
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagen -->
+        <div class="relative flex justify-center">
+          <!-- Marco rectangular, sin bordes redondeados extremos -->
+          <div
+            class="relative bg-white shadow-xl overflow-hidden"
+            style="border-radius: 12px; max-width: 420px; width: 100%"
+          >
+            <img
+              src="drJuliocorte.png"
+              alt="Dr. Julio Sauza Cardiólogo"
+              class="w-full object-cover"
+              style="height: 480px"
+            />
+            <!-- Banner inferior -->
+            <div class="bg-navy px-6 py-4">
+              <p
+                class="text-xs font-bold text-roseBrand uppercase tracking-widest mb-1"
+              >
+                Dr. Julio Sauza
+              </p>
+              <p class="text-white font-bold text-base">
+                Cardiólogo Clínico · Centro Médico ABC
+              </p>
+            </div>
+          </div>
+          <!-- Elemento decorativo sutil — círculo de fondo como en el sitio original -->
+          <div
+            class="absolute -z-10 -right-10 top-10 w-64 h-64 rounded-full bg-blueBrand/10"
+          ></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGOS MEMBRESÍAS (como en el sitio original) -->
+    <section class="bg-white border-y border-blue-100 py-8 px-6">
+      <div
+        class="mx-auto max-w-7xl flex flex-wrap items-center justify-center gap-8 text-xs font-semibold text-slate-500 uppercase tracking-widest"
+      >
+        <span>European Society of Cardiology</span>
+        <span class="text-blue-200">|</span>
+        <span>Sociedad Mexicana de Cardiología</span>
+        <span class="text-blue-200">|</span>
+        <span>EACVI</span>
+        <span class="text-blue-200">|</span>
+        <span>American Society of Echocardiography</span>
+      </div>
+    </section>
+
+    <!-- SÍNTOMAS -->
+    <section id="sintomas" class="bg-white px-6 py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12">
+          <span class="section-label">Detecta señales a tiempo</span>
+          <h2 class="text-3xl font-extrabold text-navy md:text-4xl">
+            ¿Cuándo deberías acudir al cardiólogo?
+          </h2>
+          <p class="mt-4 text-slate-600 max-w-xl">
+            Agenda una valoración si presentas alguno de estos síntomas o
+            factores de riesgo.
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div
+            class="service-card border border-blue-100 bg-white p-6 transition-all"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mb-4 w-10 h-10 flex items-center justify-center bg-softBlue"
+              style="border-radius: 8px"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#D8486F">
+                <path
+                  d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-bold text-navy text-sm">Dolor en el pecho</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-500">
+              Presión, ardor o molestia en el pecho.
+            </p>
+          </div>
+
+          <div
+            class="service-card border border-blue-100 bg-white p-6 transition-all"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mb-4 w-10 h-10 flex items-center justify-center bg-softBlue"
+              style="border-radius: 8px"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1F55FF"
+                stroke-width="2"
+              >
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-navy text-sm">Palpitaciones</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-500">
+              Sensación de ritmo irregular o acelerado.
+            </p>
+          </div>
+
+          <div
+            class="service-card border border-blue-100 bg-white p-6 transition-all"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mb-4 w-10 h-10 flex items-center justify-center bg-softBlue"
+              style="border-radius: 8px"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1F55FF"
+                stroke-width="2"
+              >
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-navy text-sm">Presión alta</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-500">
+              Hipertensión o dificultad para controlarla.
+            </p>
+          </div>
+
+          <div
+            class="service-card border border-blue-100 bg-white p-6 transition-all"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mb-4 w-10 h-10 flex items-center justify-center bg-softBlue"
+              style="border-radius: 8px"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#1F55FF"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 22c4-4 8-7.5 8-12A8 8 0 0 0 4 10c0 4.5 4 8 8 12z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-bold text-navy text-sm">Falta de aire</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-500">
+              Cansancio, mareos o fatiga frecuente.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <a
+            href="https://wa.me/525510691032"
+            target="_blank"
+            class="inline-flex items-center gap-2 bg-roseBrand text-white text-sm font-bold px-7 py-3 hover:bg-navy transition-colors"
+            style="border-radius: 6px"
+          >
+            Quiero una valoración cardiológica →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- PRECIOS / CONSULTA -->
+    <section id="precios" class="bg-navy px-6 py-20 text-white">
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="section-label" style="color: #93b4ff"
+            >Servicio principal</span
+          >
+          <h2 class="text-3xl font-extrabold md:text-4xl mb-6">
+            Consulta especializada<br />en cardiología
+          </h2>
+          <p class="text-blue-100 leading-7 mb-8 max-w-md">
+            Evaluación integral para conocer el estado de tu corazón, detectar
+            riesgos cardiovasculares y definir el tratamiento adecuado.
+          </p>
+          <a
+            href="https://wa.me/525510691032"
+            target="_blank"
+            class="inline-flex items-center gap-2 bg-blueBrand text-white text-sm font-bold px-7 py-3 hover:bg-white hover:text-navy transition-colors"
+            style="border-radius: 6px"
+          >
+            Agendar consulta
+          </a>
+        </div>
+
+        <div class="grid gap-4">
+          <div
+            class="bg-white/10 border border-white/10 p-6 flex items-center justify-between"
+            style="border-radius: 12px"
+          >
+            <div>
+              <p class="text-sm font-semibold text-blue-200">
+                Hospital Tlalpan
+              </p>
+            </div>
+            <p class="price-tag">$2,000</p>
+          </div>
+          <div
+            class="bg-white/10 border border-white/10 p-6 flex items-center justify-between"
+            style="border-radius: 12px"
+          >
+            <div>
+              <p class="text-sm font-semibold text-blue-200">
+                Centro Médico ABC
+              </p>
+            </div>
+            <p class="price-tag">$2,500</p>
+          </div>
+          <div
+            class="bg-white/10 border border-white/10 p-6 flex items-center justify-between"
+            style="border-radius: 12px"
+          >
+            <div>
+              <p class="text-sm font-semibold text-blue-200">Punta Médica</p>
+            </div>
+            <p class="price-tag">$2,500</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="bg-softBlue px-6 py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12">
+          <span class="section-label">Estudios disponibles</span>
+          <h2 class="text-3xl font-extrabold text-navy md:text-4xl">
+            Mis Servicios
+          </h2>
+          <p class="mt-4 text-slate-600 max-w-xl">
+            Estudios cardiovasculares especializados para un diagnóstico
+            preciso.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article
+            class="service-card bg-white border border-blue-100 overflow-hidden transition-all"
+            style="border-radius: 12px"
+          >
+            <div class="h-44 bg-slate-200 overflow-hidden">
+              <img
+                src="presion.png"
+                alt="MAPA"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-navy text-base">
+                Monitoreo de Presión Arterial MAPA
+              </h3>
+              <p class="mt-2 text-sm leading-6 text-slate-500">
+                Registro continuo de la presión arterial durante 24 horas para
+                diagnóstico de hipertensión.
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <p class="text-xl font-extrabold text-roseBrand">$2,500</p>
+                <a
+                  href="https://wa.me/525510691032"
+                  target="_blank"
+                  class="text-sm font-bold text-blueBrand hover:text-navy transition-colors"
+                  >Agendar →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="service-card bg-white border border-blue-100 overflow-hidden transition-all"
+            style="border-radius: 12px"
+          >
+            <div class="h-44 bg-slate-200 overflow-hidden">
+              <img
+                src="ecocardiograma.png"
+                alt="Ecocardiograma"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-navy text-base">Ecocardiograma</h3>
+              <p class="mt-2 text-sm leading-6 text-slate-500">
+                Ultrasonido para observar la estructura, movimiento y
+                funcionamiento de las válvulas del corazón.
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <p class="text-xl font-extrabold text-roseBrand">$4,500</p>
+                <a
+                  href="https://wa.me/525510691032"
+                  target="_blank"
+                  class="text-sm font-bold text-blueBrand hover:text-navy transition-colors"
+                  >Agendar →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="service-card bg-white border border-blue-100 overflow-hidden transition-all"
+            style="border-radius: 12px"
+          >
+            <div class="h-44 bg-slate-200 overflow-hidden">
+              <img
+                src="holter.png"
+                alt="Holter"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-navy text-base">
+                Estudio Holter de Ritmo Cardíaco
+              </h3>
+              <p class="mt-2 text-sm leading-6 text-slate-500">
+                Monitoreo del ritmo eléctrico del corazón durante 24 horas para
+                detectar arritmias.
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <p class="text-xl font-extrabold text-roseBrand">$2,500</p>
+                <a
+                  href="https://wa.me/525510691032"
+                  target="_blank"
+                  class="text-sm font-bold text-blueBrand hover:text-navy transition-colors"
+                  >Agendar →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="service-card bg-white border border-blue-100 overflow-hidden transition-all"
+            style="border-radius: 12px"
+          >
+            <div class="h-44 bg-slate-200 overflow-hidden">
+              <img
+                src="esfuerzo.png"
+                alt="Prueba de esfuerzo"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="font-bold text-navy text-base">
+                Prueba de Esfuerzo Cardíaco
+              </h3>
+              <p class="mt-2 text-sm leading-6 text-slate-500">
+                Evaluación de la respuesta del corazón ante actividad física
+                para identificar alteraciones.
+              </p>
+              <div class="mt-4 flex items-center justify-between">
+                <p class="text-base font-extrabold text-roseBrand">
+                  A valoración
+                </p>
+                <a
+                  href="https://wa.me/525510691032"
+                  target="_blank"
+                  class="text-sm font-bold text-blueBrand hover:text-navy transition-colors"
+                  >Consultar →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Card destacada navy — ocupa 2 columnas -->
+          <article
+            class="service-card bg-navy text-white border border-navy overflow-hidden transition-all md:col-span-2"
+            style="border-radius: 12px"
+          >
+            <div class="grid md:grid-cols-2 gap-0">
+              <div class="p-6 flex flex-col justify-center">
+                <span class="section-label" style="color: #93b4ff"
+                  >Alta especialidad</span
+                >
+                <h3 class="text-xl font-extrabold mb-3">
+                  Intervencionismo Cardiovascular
+                </h3>
+                <p class="text-sm leading-7 text-blue-100 mb-5">
+                  Procedimientos de alta especialidad y mínima invasión: TAVI,
+                  MitraClip, Cierre de Orejuela.
+                </p>
+                <p class="text-roseBrand font-bold text-sm mb-5">
+                  Requiere valoración previa en consulta
+                </p>
+                <a
+                  href="https://wa.me/525510691032"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 bg-blueBrand text-white text-sm font-bold px-6 py-2.5 hover:bg-white hover:text-navy transition-colors self-start"
+                  style="border-radius: 6px"
+                >
+                  Agendar valoración
+                </a>
+              </div>
+              <div class="h-64 md:h-auto overflow-hidden">
+                <img
+                  src="intervencionismo.png"
+                  alt="Intervencionismo cardiovascular"
+                  class="w-full h-full object-cover opacity-80"
+                />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE EL DR -->
+    <section class="bg-white px-6 py-20">
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <img
+            src="drJulio3.png"
+            alt="Cardiología"
+            class="w-full object-cover shadow-lg"
+            style="border-radius: 12px; height: 440px"
+          />
+          <div
+            class="absolute -z-10 -left-6 -top-6 w-28 h-28 rounded-full bg-blueBrand/10"
+          ></div>
+        </div>
+
+        <div>
+          <span class="section-label">Confianza médica</span>
+          <h2 class="text-3xl font-extrabold text-navy md:text-4xl mb-6">
+            Dr. Julio César Sauza Sosa
+          </h2>
+          <p class="leading-7 text-slate-600 mb-6">
+            Es experto en Cardiología Clínica, Hipertensión arterial sistémica,
+            Dislipidemia, Ecocardiografía, Valvulopatías y Cardiopatía
+            Isquémica. Cuenta con más de 10 años de experiencia en instituciones
+            de prestigio como el Centro Médico ABC.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mt-6">
+            <div
+              class="border border-blue-100 bg-softBlue p-4"
+              style="border-radius: 10px"
+            >
+              <p class="font-bold text-navy text-sm">
+                Evaluación personalizada
+              </p>
+              <p class="mt-1 text-xs text-slate-500">
+                Atención según síntomas, antecedentes y riesgos.
+              </p>
+            </div>
+            <div
+              class="border border-blue-100 bg-softBlue p-4"
+              style="border-radius: 10px"
+            >
+              <p class="font-bold text-navy text-sm">Diagnóstico claro</p>
+              <p class="mt-1 text-xs text-slate-500">
+                Explicación sencilla del estado cardiovascular.
+              </p>
+            </div>
+            <div
+              class="border border-blue-100 bg-softBlue p-4"
+              style="border-radius: 10px"
+            >
+              <p class="font-bold text-navy text-sm">Estudios especializados</p>
+              <p class="mt-1 text-xs text-slate-500">
+                MAPA, Holter, Ecocardiograma y más.
+              </p>
+            </div>
+            <div
+              class="border border-blue-100 bg-softBlue p-4"
+              style="border-radius: 10px"
+            >
+              <p class="font-bold text-navy text-sm">Seguimiento médico</p>
+              <p class="mt-1 text-xs text-slate-500">
+                Acompañamiento después de la valoración.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- PROCESO -->
+    <section class="bg-softBlue px-6 py-20">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 text-center">
+          <span class="section-label">Proceso simple</span>
+          <h2 class="text-3xl font-extrabold text-navy md:text-4xl">
+            Agenda tu valoración en 3 pasos
+          </h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <div
+            class="bg-white border border-blue-100 p-8 text-center"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mx-auto mb-5 w-12 h-12 flex items-center justify-center bg-navy text-white font-extrabold text-lg"
+              style="border-radius: 8px"
+            >
+              1
+            </div>
+            <h3 class="font-bold text-navy">Envía mensaje</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-500">
+              Solicita información o agenda por WhatsApp.
+            </p>
+          </div>
+          <div
+            class="bg-white border border-blue-100 p-8 text-center"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mx-auto mb-5 w-12 h-12 flex items-center justify-center bg-navy text-white font-extrabold text-lg"
+              style="border-radius: 8px"
+            >
+              2
+            </div>
+            <h3 class="font-bold text-navy">Elige sede</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-500">
+              Selecciona Hospital Tlalpan, ABC o Punta Médica.
+            </p>
+          </div>
+          <div
+            class="bg-white border border-blue-100 p-8 text-center"
+            style="border-radius: 12px"
+          >
+            <div
+              class="mx-auto mb-5 w-12 h-12 flex items-center justify-center bg-navy text-white font-extrabold text-lg"
+              style="border-radius: 8px"
+            >
+              3
+            </div>
+            <h3 class="font-bold text-navy">Acude a valoración</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-500">
+              Recibe diagnóstico y plan de atención personalizado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO / CTA FINAL -->
+    <section id="contacto" class="bg-white px-6 py-20">
+      <div class="mx-auto max-w-7xl grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <span class="section-label">Agenda tu cita</span>
+          <h2 class="text-3xl font-extrabold text-navy md:text-4xl mb-6">
+            Cuida tu corazón antes de que los síntomas avancen
+          </h2>
+          <p class="leading-7 text-slate-600 mb-8 max-w-md">
+            Una valoración cardiológica puede ayudarte a detectar problemas a
+            tiempo y recibir el tratamiento adecuado.
+          </p>
+          <ul class="space-y-3 text-sm font-semibold text-navy">
+            <li class="flex items-center gap-2">
+              <span class="text-blueBrand">✓</span> Consulta cardiológica
+              especializada
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blueBrand">✓</span> Estudios cardiovasculares
+              disponibles
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blueBrand">✓</span> Atención en 3 sedes en CDMX
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-blueBrand">✓</span> Contacto directo por
+              WhatsApp
+            </li>
+          </ul>
+
+          <!-- Mapa / Dirección -->
+          <div
+            class="mt-10 border border-blue-100 p-5"
+            style="border-radius: 12px"
+          >
+            <p
+              class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3"
+            >
+              Sede principal
+            </p>
+            <p class="font-bold text-navy">Centro Médico ABC Campus Santa Fe</p>
+            <p class="text-sm text-slate-500 mt-1">
+              Vasco de Quiroga 154, Contadero, Cuajimalpa, 05248 CDMX
+            </p>
+            <a
+              href="https://wa.me/525510691032"
+              target="_blank"
+              class="mt-3 inline-flex text-sm font-bold text-blueBrand hover:text-navy transition-colors"
+            >
+              55 1069-1032 →
+            </a>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div
+          class="border border-blue-100 bg-white p-7 shadow-sm"
+          style="border-radius: 12px"
+        >
+          <h3 class="text-xl font-extrabold text-navy mb-1">
+            Solicita información
+          </h3>
+          <p class="text-sm text-slate-500 mb-6">
+            Completa tus datos y nos ponemos en contacto.
+          </p>
+
+          <form class="space-y-4" onsubmit="return false;">
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1.5"
+                >Nombre completo</label
+              >
+              <input
+                type="text"
+                placeholder="Tu nombre"
+                class="w-full border border-blue-100 bg-softBlue px-4 py-3 text-sm text-navy outline-none focus:border-blueBrand transition-colors"
+                style="border-radius: 8px"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1.5"
+                >Teléfono / WhatsApp</label
+              >
+              <input
+                type="tel"
+                placeholder="55 0000 0000"
+                class="w-full border border-blue-100 bg-softBlue px-4 py-3 text-sm text-navy outline-none focus:border-blueBrand transition-colors"
+                style="border-radius: 8px"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1.5"
+                >Motivo de consulta</label
+              >
+              <select
+                class="w-full border border-blue-100 bg-softBlue px-4 py-3 text-sm text-navy outline-none focus:border-blueBrand transition-colors"
+                style="border-radius: 8px"
+              >
+                <option>Selecciona una opción</option>
+                <option>Consulta cardiológica</option>
+                <option>Presión alta</option>
+                <option>Palpitaciones</option>
+                <option>Dolor en el pecho</option>
+                <option>MAPA</option>
+                <option>Holter</option>
+                <option>Ecocardiograma</option>
+                <option>Prueba de esfuerzo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-navy mb-1.5"
+                >Mensaje</label
+              >
+              <textarea
+                rows="3"
+                placeholder="Cuéntanos brevemente tu caso"
+                class="w-full border border-blue-100 bg-softBlue px-4 py-3 text-sm text-navy outline-none focus:border-blueBrand transition-colors resize-none"
+                style="border-radius: 8px"
+              ></textarea>
+            </div>
+
+            <a
+              href="https://wa.me/525510691032"
+              target="_blank"
+              class="flex w-full justify-center items-center gap-2 bg-blueBrand text-white text-sm font-bold px-8 py-3.5 hover:bg-navy transition-colors"
+              style="border-radius: 6px"
+            >
+              Agendar por WhatsApp
+            </a>
+
+            <p class="text-center text-xs text-slate-400">
+              La valoración médica es necesaria para definir el tratamiento
+              adecuado.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy px-6 py-10 text-white">
+      <div class="mx-auto max-w-7xl grid md:grid-cols-3 gap-8">
+        <div>
+          <p class="font-extrabold text-base mb-1">Dr. Julio Sauza</p>
+          <p class="text-xs text-blue-200 font-semibold">Cardiólogo Clínico</p>
+          <p class="text-sm text-blue-100 mt-3">hola@juliosauza.com</p>
+          <a
+            href="https://wa.me/525510691032"
+            target="_blank"
+            class="text-sm text-blue-100 hover:text-white transition-colors"
+            >55 1069-1032</a
+          >
+        </div>
+
+        <div>
+          <p
+            class="text-xs font-bold text-blue-200 uppercase tracking-widest mb-3"
+          >
+            Servicios
+          </p>
+          <ul class="space-y-1.5 text-sm text-blue-100">
+            <li>
+              <a href="#servicios" class="hover:text-white transition-colors"
+                >Consulta Cardiológica</a
+              >
+            </li>
+            <li>
+              <a href="#servicios" class="hover:text-white transition-colors"
+                >Ecocardiograma</a
+              >
+            </li>
+            <li>
+              <a href="#servicios" class="hover:text-white transition-colors"
+                >Holter</a
+              >
+            </li>
+            <li>
+              <a href="#servicios" class="hover:text-white transition-colors"
+                >MAPA</a
+              >
+            </li>
+            <li>
+              <a href="#servicios" class="hover:text-white transition-colors"
+                >Prueba de Esfuerzo</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p
+            class="text-xs font-bold text-blue-200 uppercase tracking-widest mb-3"
+          >
+            Sedes
+          </p>
+          <ul class="space-y-1.5 text-sm text-blue-100">
+            <li>Hospital Tlalpan</li>
+            <li>Centro Médico ABC Santa Fe</li>
+            <li>Punta Médica</li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="mx-auto max-w-7xl mt-10 pt-6 border-t border-white/10 text-xs text-blue-200 text-center"
+      >
+        © 2024 Dr. Julio Sauza · Cardiólogo Clínico · Ciudad de México
+      </div>
+    </footer>
+  </body>
+</html>
